@@ -55,6 +55,39 @@ MARKETPLACE_CAUSAL_INFERENCE_INCREMENTALITY_ENGINE/
 └── README.md
 ```
 
+## Data
+
+All data in this application is **fully synthetic**, generated programmatically 
+using a calibrated statistical data-generating process (DGP) in `model.py`.
+
+**No real user data, proprietary business data, or scraped data is used.**
+
+The synthetic data is designed to reproduce realistic statistical properties 
+observed in two-sided travel and service marketplaces:
+
+| Parameter | Calibration Basis |
+|-----------|------------------|
+| Baseline booking rates | Published Airbnb investor reports and academic marketplace studies |
+| Seasonal patterns | U.S. domestic travel seasonality (BTS data) |
+| Price distributions | Airbnb public listing data and academic pricing research |
+| Treatment effect sizes | Typical A/B test effect sizes in e-commerce (0.05–0.20 range) |
+| User tenure distributions | Published churn and retention benchmarks for marketplace platforms |
+| Network effect parameters | Academic literature on two-sided marketplace interference |
+
+**Why synthetic data?**
+
+Production marketplace data is proprietary and cannot be shared publicly. 
+Synthetic data allows full methodological transparency — every assumption 
+is explicit in `model.py` and can be inspected, challenged, or modified. 
+This is consistent with best practices in reproducible research and 
+responsible data science.
+
+**To use with real data:**
+
+Replace the `simulate_market_panel()` and `simulate_user_panel()` functions 
+in `model.py` with your own data loading functions. The analytical pipeline 
+in `app.py` requires no changes as long as the DataFrame schema matches.
+
 ## Author
 
 **Sherriff Abdul-Hamid**  

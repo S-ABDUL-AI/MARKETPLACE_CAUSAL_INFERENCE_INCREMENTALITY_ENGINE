@@ -1,6 +1,22 @@
 """
-Marketplace Causal Inference & Incrementality Engine — simulation and causal models.
-No Streamlit dependencies.
+Data Generation Notice
+======================
+All data in this module is FULLY SYNTHETIC.
+
+No real user data, proprietary business data, or scraped data is used.
+
+The data-generating process (DGP) is calibrated to reproduce realistic 
+statistical properties observed in two-sided marketplace platforms, based on:
+- Published academic research on marketplace economics
+- Public investor disclosures and industry benchmarks
+- Standard effect sizes from A/B testing literature
+
+Every assumption is explicit and auditable in the functions below.
+To use with real data, replace simulate_market_panel() and 
+simulate_user_panel() with your own data loading functions.
+The analytical pipeline requires no other changes.
+
+Author: Sherriff Abdul-Hamid | poverty360.org | github.com/S-ABDUL-AI
 """
 
 from __future__ import annotations

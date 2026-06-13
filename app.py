@@ -94,6 +94,14 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+st.info(
+    "📊 **Data Notice:** All data in this application is fully synthetic, "
+    "generated from a calibrated statistical data-generating process. "
+    "No real user data, proprietary business data, or scraped data is used. "
+    "See README and `model.py` for full transparency on data generation.",
+    icon=None,
+)
+
 
 def kpi_row(items: list[tuple[str, str]]) -> None:
     cols = st.columns(len(items))
@@ -137,10 +145,12 @@ with st.sidebar:
         "using five complementary identification strategies."
     )
     st.markdown("---")
-    st.caption(
-        "Built by [Sherriff Abdul-Hamid](https://poverty360.org)\n\n"
-        "github.com/S-ABDUL-AI\n\n"
-        "All data simulated"
+    st.sidebar.caption(
+        "Built by [Sherriff Abdul-Hamid](https://poverty360.org)  \n"
+        "github.com/S-ABDUL-AI  \n\n"
+        "**Data:** Fully synthetic — generated from a calibrated "
+        "statistical DGP in `model.py`. No real user or proprietary "
+        "data is used. See README for calibration details."
     )
 
 panel_df = load_panel(selected_intervention)
